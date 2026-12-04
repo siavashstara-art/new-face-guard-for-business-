@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { FaceCardLogo } from './BrandLogo';
 import {
   LayoutDashboard,
   Users,
@@ -128,17 +129,17 @@ export const Navigation: React.FC<{ onOpenOnboarding: () => void }> = ({ onOpenO
       <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-950/40">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
+            <FaceCardLogo size={38} variant="compact" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg text-white tracking-tight">FaceCard</span>
-                <span className="px-2 py-0.5 text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30 rounded-md">
-                  V1.2 Commercial
+                <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 rounded-md">
+                  AFRINA Luxury
                 </span>
               </div>
-              <p className="text-xs text-slate-400 hidden sm:block">{t('app_subtitle')}</p>
+              <p className="text-[10px] text-slate-400 hidden sm:block">
+                فیس‌کارت • محصولی از آفرینا (ABLE CITY | FB New Meta)
+              </p>
             </div>
           </div>
 
