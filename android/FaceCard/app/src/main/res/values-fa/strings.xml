@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">فیس‌کارت (FaceCard)</string>
+    <string name="nav_dashboard">داشبورد مدیریت</string>
+    <string name="nav_customers">مشتریان</string>
+    <string name="nav_appointments">نوبت‌ها</string>
+    <string name="nav_services">خدمات و قیمت‌ها</string>
+    <string name="nav_returns">بازگشت و پیگیری</string>
+    <string name="nav_profile">پروفایل سالن</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="dashboard_total_customers">کل مشتریان فعال</string>
+    <string name="dashboard_today_appointments">نوبت‌های امروز</string>
+    <string name="dashboard_completed_visits">مراجعات تکمیل‌شده</string>
+    <string name="dashboard_overdue_returns">مشتریان نیازمند پیگیری</string>
+    <string name="dashboard_recorded_revenue">درآمد واقعی ثبت‌شده</string>
+
+    <string name="customer_new">ثبت مشتری جدید</string>
+    <string name="customer_edit">ویرایش اطلاعات مشتری</string>
+    <string name="customer_delete">حذف مشتری</string>
+    <string name="customer_delete_warning">آیا از حذف این مشتری اطمینان دارید؟ کلیه مراجعات و نوبت‌های گذشته برای شفافیت مالی در سیستم آرشیو خواهند ماند.</string>
+    <string name="customer_name">نام و نام خانوادگی</string>
+    <string name="customer_phone">شماره همراه</string>
+    <string name="customer_instagram">آیدی اینستاگرام (اختیاری)</string>
+    <string name="customer_notes">یادداشت فنی و فرمول‌ها</string>
+    <string name="customer_allergies">حساسیت‌ها یا نکات مراقبتی</string>
+    <string name="customer_gender">دسته‌بندی (مردانه / زنانه)</string>
+
+    <string name="appointment_book">ثبت نوبت جدید</string>
+    <string name="appointment_reschedule">تغییر زمان نوبت</string>
+    <string name="appointment_complete">تکمیل و ثبت فاکتور مراجعه</string>
+    <string name="appointment_cancel">لغو نوبت</string>
+
+    <string name="service_new">تعریف خدمت جدید</string>
+    <string name="service_price">قیمت (تومان)</string>
+    <string name="service_duration">مدت زمان (دقیقه)</string>
+
+    <string name="return_interval_days">دوره بازگشت تخمینی (روز)</string>
+    <string name="return_days_since_visit">%1$d روز از آخرین مراجعه</string>
+    <string name="return_action_call">تماس تلفنی</string>
+    <string name="return_action_whatsapp">ارسال پیام در واتساپ</string>
+    <string name="return_action_sms">ارسال پیامک</string>
+    <string name="return_status_pending">در انتظار پیگیری</string>
+    <string name="return_status_contacted">پیگیری انجام شد</string>
+    <string name="return_status_booked">نوبت جدید رزرو شد</string>
+    <string name="return_status_dismissed">صرف‌نظر شد</string>
+
+    <string name="confirm">تأیید</string>
+    <string name="cancel">انصراف</string>
+    <string name="save">ذخیره اطلاعات</string>
+    <string name="delete">حذف</string>
+</resources>

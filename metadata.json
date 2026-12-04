@@ -1,0 +1,6 @@
+{
+  "name": "FaceCard - Salon & Beauty Management Platform",
+  "description": "Modular Android application and operations platform for beauty salons, featuring customer return tracking, appointment management, Persian RTL support, and Room persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
