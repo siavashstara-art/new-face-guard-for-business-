@@ -31,6 +31,8 @@ if (!globalThis.crypto?.subtle) {
 import { FaceCardStorageEngine } from '../src/db/storage';
 import { OwnerPortalService } from '../src/db/ownerPortalService';
 import { SubscriptionService } from '../src/db/subscriptionService';
+import { SettlementService } from '../src/db/settlementService';
+import { SettlementService } from '../src/db/settlementService';
 
 async function runIntegrationTests() {
   let passed = 0;
@@ -304,6 +306,88 @@ async function runIntegrationTests() {
     const checklist = SubscriptionService.computeOnboardingChecklist(owner.id, salonId);
     assert.equal(checklist.length, 10);
     assert.equal(checklist.find((i) => i.id === 'ownership_verified')?.completed, true);
+  });
+
+  // 5. Script 16: Staff Commission, Daily Settlement and Payment Recording
+  check('09. Staff Commission & Daily Settlement Engine (Pure Integer Arithmetic)', () => {
+    const todayStr = new Date().toISOString().split('T')[0];
+    const settlement = SettlementService.calculateDailySettlement(todayStr);
+    assert.ok(settlement.staffStatements.length > 0);
+
+    const targetStmt = settlement.staffStatements[0];
+    const initialDue = targetStmt.totalDueTomans;
+    const payAmount = 250000;
+
+    const payRes = SettlementService.recordSettlementPayment({
+      salonId: 'salon_main',
+      businessDateString: todayStr,
+      staffId: targetStmt.staffId,
+      amountTomans: payAmount,
+      paymentMethod: 'CASH',
+      managerNotes: 'تسویه بخشی از کمیسیون روزانه',
+      ownerId: 'owner_admin',
+    });
+
+    assert.equal(payRes.success, true);
+    const updatedStmt = payRes.updatedRecord!.staffStatements.find((s) => s.staffId === targetStmt.staffId)!;
+    assert.equal(updatedStmt.totalPaidTomans, payAmount);
+    assert.equal(updatedStmt.remainingBalanceTomans, initialDue - payAmount);
+
+    // Test adjustments (bonus/deduction)
+    const adjRes = SettlementService.recordSettlementAdjustment({
+      salonId: 'salon_main',
+      businessDateString: todayStr,
+      staffId: targetStmt.staffId,
+      amountTomans: 100000,
+      reason: 'پاداش ویژه کیفیت کار',
+      ownerId: 'owner_admin',
+    });
+    assert.equal(adjRes.success, true);
+
+    // Test Customer Return Staff Metrics
+    const metrics = SettlementService.getCustomerReturnStaffMetrics('salon_main');
+    assert.ok(metrics.length > 0);
+  });
+
+  // 5. Script 16: Staff Commission, Daily Settlement and Payment Recording
+  check('09. Staff Commission & Daily Settlement Engine (Pure Integer Arithmetic)', () => {
+    const todayStr = new Date().toISOString().split('T')[0];
+    const settlement = SettlementService.calculateDailySettlement(todayStr);
+    assert.ok(settlement.staffStatements.length > 0);
+
+    const targetStmt = settlement.staffStatements[0];
+    const initialDue = targetStmt.totalDueTomans;
+    const payAmount = 250000;
+
+    const payRes = SettlementService.recordSettlementPayment({
+      salonId: 'salon_main',
+      businessDateString: todayStr,
+      staffId: targetStmt.staffId,
+      amountTomans: payAmount,
+      paymentMethod: 'CASH',
+      managerNotes: 'تسویه بخشی از کمیسیون روزانه',
+      ownerId: 'owner_admin',
+    });
+
+    assert.equal(payRes.success, true);
+    const updatedStmt = payRes.updatedRecord!.staffStatements.find((s) => s.staffId === targetStmt.staffId)!;
+    assert.equal(updatedStmt.totalPaidTomans, payAmount);
+    assert.equal(updatedStmt.remainingBalanceTomans, initialDue - payAmount);
+
+    // Test adjustments (bonus/deduction)
+    const adjRes = SettlementService.recordSettlementAdjustment({
+      salonId: 'salon_main',
+      businessDateString: todayStr,
+      staffId: targetStmt.staffId,
+      amountTomans: 100000,
+      reason: 'پاداش ویژه کیفیت کار',
+      ownerId: 'owner_admin',
+    });
+    assert.equal(adjRes.success, true);
+
+    // Test Customer Return Staff Metrics
+    const metrics = SettlementService.getCustomerReturnStaffMetrics('salon_main');
+    assert.ok(metrics.length > 0);
   });
 
   console.log(`\nALL ${passed} INTEGRATION TEST SUITES PASSED (100%).`);

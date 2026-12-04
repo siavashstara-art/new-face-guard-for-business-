@@ -18,6 +18,7 @@ import {
   Shield,
   HelpCircle,
   Building2,
+  Calculator,
 } from 'lucide-react';
 import { UserRole } from '../types';
 
@@ -107,6 +108,11 @@ export const Navigation: React.FC<{ onOpenOnboarding: () => void }> = ({ onOpenO
       id: 'owner_portal',
       label: t('owner_portal'),
       icon: Shield,
+    },
+    {
+      id: 'settlement',
+      label: t('settlement'),
+      icon: Calculator,
       highlight: true,
     },
     {

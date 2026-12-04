@@ -13,6 +13,7 @@ import { SalonProfileScreen } from './components/SalonProfileScreen';
 import { ArchitectureExplorer } from './components/ArchitectureExplorer';
 import { SalesVisitorScreen } from './components/SalesVisitorScreen';
 import { OwnerPortalScreen } from './components/OwnerPortalScreen';
+import { SettlementScreen } from './components/SettlementScreen';
 import { BookingWizardModal } from './components/BookingWizardModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import {
@@ -89,6 +90,8 @@ const MainContent: React.FC = () => {
         return <SalesVisitorScreen />;
       case 'owner_portal':
         return <OwnerPortalScreen />;
+      case 'settlement':
+        return <SettlementScreen />;
       case 'explorer':
         return <ArchitectureExplorer />;
       default:

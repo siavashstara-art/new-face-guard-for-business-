@@ -625,3 +625,117 @@ export interface OnboardingChecklistItem {
   detailFa: string;
 }
 
+export interface OnboardingChecklistItem {
+  id: string;
+  labelFa: string;
+  labelEn: string;
+  completed: boolean;
+  detailFa: string;
+}
+
+// --- Script 16: Salon Daily Commission, Staff Settlement and Payout Management ---
+export type CommissionType = 'PERCENTAGE_COLLECTED' | 'FIXED_PER_SERVICE' | 'CATEGORY_PERCENTAGE' | 'MIXED_SALARY_COMMISSION';
+
+export interface StaffCommissionSettings {
+  staffId: string;
+  salonId: string;
+  commissionType: CommissionType;
+  defaultPercentage: number; // e.g. 40%
+  fixedSalaryTomans: number; // e.g. 15000000
+  serviceSpecificRates?: Record<string, number>; // serviceId -> percentage or fixed amount
+  categoryRates?: Record<string, number>; // category -> percentage
+  effectiveDateTimestamp: number;
+  isActive: boolean;
+}
+
+export interface ServiceCompletionRecord {
+  id: string;
+  salonId: string;
+  staffId: string;
+  staffName: string;
+  customerId?: string;
+  customerName?: string;
+  serviceId: string;
+  serviceName: string;
+  serviceCategory: string;
+  servicePriceTomans: number;
+  discountTomans: number;
+  finalCollectedTomans: number;
+  completionTimestamp: number;
+  appliedCommissionRule: {
+    type: CommissionType;
+    rateValue: number;
+    earnedCommissionTomans: number;
+  };
+  isSettled: boolean;
+  settlementId?: string;
+}
+
+export type SettlementStatus = 'UNSETTLED' | 'PARTIALLY_PAID' | 'SETTLED';
+
+export interface SettlementPaymentEntry {
+  paymentId: string;
+  timestamp: number;
+  amountTomans: number;
+  paymentMethod: 'CASH' | 'BANK_TRANSFER' | 'CARD_TO_CARD' | 'CHEQUE';
+  referenceNumber?: string;
+  managerNotes: string;
+  recordedByOwnerId: string;
+}
+
+export interface SettlementAdjustment {
+  adjustmentId: string;
+  timestamp: number;
+  amountTomans: number; // positive for bonus/correction, negative for deduction/refund
+  reason: string;
+  recordedByOwnerId: string;
+}
+
+export interface DailyStaffStatement {
+  staffId: string;
+  staffName: string;
+  businessDateString: string; // "1405-09-13"
+  servicesPerformedCount: number;
+  grossRevenueTomans: number;
+  discountsTomans: number;
+  netCollectedTomans: number;
+  commissionEarnedTomans: number;
+  fixedSalaryDailyTomans: number;
+  adjustmentsTotalTomans: number;
+  totalDueTomans: number;
+  totalPaidTomans: number;
+  remainingBalanceTomans: number;
+  status: SettlementStatus;
+  completedServices: ServiceCompletionRecord[];
+  payments: SettlementPaymentEntry[];
+  adjustments: SettlementAdjustment[];
+}
+
+export interface DailySettlementRecord {
+  id: string;
+  salonId: string;
+  businessDateString: string; // "1405-09-13"
+  totalServicesCount: number;
+  totalGrossRevenueTomans: number;
+  totalCollectedRevenueTomans: number;
+  totalDiscountsTomans: number;
+  totalCommissionEarnedTomans: number;
+  totalPaidTomans: number;
+  totalRemainingPayableTomans: number;
+  status: SettlementStatus;
+  staffStatements: DailyStaffStatement[];
+  lastUpdatedTimestamp: number;
+}
+
+export interface CustomerReturnStaffMetric {
+  staffId: string;
+  staffName: string;
+  totalServedCustomers: number;
+  returningCustomersCount: number;
+  firstTimeCustomersCount: number;
+  returnRatePercentage: number;
+  revenueFromReturningTomans: number;
+  commissionFromReturningTomans: number;
+}
+
+
